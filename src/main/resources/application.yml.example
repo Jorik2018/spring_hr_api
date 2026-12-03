@@ -2,9 +2,9 @@ server:
   port: {keyvault}PORT
 spring:
   datasource:
-    url: "{keyvault}DB_URL"
-    username: {keyvault}DB_USERNAME
-    password: {keyvault}DB_PASSWORD
+    url: "{keyvault}MYSQL_URL"
+    #username: {keyvault}DB_USERNAME
+    #password: {keyvault}DB_PASSWORD
   jpa:
     properties:
       hibernate:

@@ -136,10 +136,7 @@ pipeline {
                         $vault = $vaultResponse.data.data
 
                         foreach ($key in @(
-                            "DB_URL",
-                            "DB_USERNAME",
-                            "DB_PASSWORD",
-                            "PATH_JREPORT",
+                            "MYSQL_URL",
                             "JWT_PUBLIC_KEY_LOCATION"
                         )) {
                             if ([string]::IsNullOrWhiteSpace([string]$vault[$key])) {
