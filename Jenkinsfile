@@ -141,19 +141,12 @@ pipeline {
                             throw "Vault returned no data. Check VAULT_PATH and KV version."
                         }
 
-                        Write-Host "=== CHECK MYSQL_URL ==="
-
-                        $mysqlProperty = $vault.PSObject.Properties["MYSQL_URL"]
-
                         $port = [int]$env:PORT
                         $yaml = Get-Content -Path $template -Raw
                         $urlYaml = ConvertTo-Json -InputObject ([string]$vault.MYSQL_URL) -Compress
                         $reportPathYaml = ConvertTo-Json -InputObject ([string]$vault.PATH_JREPORT) -Compress
 
-                        $yaml = $yaml.Replace(
-                            'jdbc-url: "{keyvault}MYSQL_URL"',
-                            "jdbc-url: $urlYaml"
-                        )
+
 
                         $mysqlResponse = Invoke-RestMethod `
                             -Method GET `
@@ -164,7 +157,10 @@ pipeline {
                         $urlYaml = $mysql.URL
                         $usernameYaml = $mysql.USERNAME
                         $passwordYaml = $mysql.PASSWORD
-
+                        $yaml = $yaml.Replace(
+                            'jdbc-url: "{keyvault}MYSQL_URL"',
+                            "jdbc-url: $urlYaml"
+                        )
                         $yaml = $yaml.Replace("port: {keyvault}PORT", "port: $port")
                         $yaml = $yaml.Replace('url: "{keyvault}MYSQL_URL"', "url: $urlYaml")
                         $yaml = $yaml.Replace("username: {keyvault}DB_USERNAME", "username: $usernameYaml")
