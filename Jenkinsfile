@@ -179,7 +179,7 @@ else {
 
                         $port = [int]$env:PORT
                         $yaml = Get-Content -Path $template -Raw
-                        $urlYaml = ConvertTo-Json -InputObject ([string]$vault.DB_URL) -Compress
+                        $urlYaml = ConvertTo-Json -InputObject ([string]$vault.MYSQL_URL) -Compress
                         $usernameYaml = ConvertTo-Json -InputObject ([string]$vault.DB_USERNAME) -Compress
                         $passwordYaml = ConvertTo-Json -InputObject ([string]$vault.DB_PASSWORD) -Compress
                         $reportPathYaml = ConvertTo-Json -InputObject ([string]$vault.PATH_JREPORT) -Compress
@@ -189,7 +189,7 @@ $yaml = $yaml.Replace(
     "jdbc-url: $urlYaml"
 )
                         $yaml = $yaml.Replace("port: {keyvault}PORT", "port: $port")
-                        $yaml = $yaml.Replace('url: "{keyvault}DB_URL"', "url: $urlYaml")
+                        $yaml = $yaml.Replace('url: "{keyvault}MYSQL_URL"', "url: $urlYaml")
                         $yaml = $yaml.Replace("username: {keyvault}DB_USERNAME", "username: $usernameYaml")
                         $yaml = $yaml.Replace("password: {keyvault}DB_PASSWORD", "password: $passwordYaml")
                         $yaml = $yaml.Replace("jreport: {keyvault}PATH_JREPORT", "jreport: $reportPathYaml")
