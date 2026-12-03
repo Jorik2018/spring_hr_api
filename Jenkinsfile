@@ -109,7 +109,7 @@ pipeline {
                     powershell '''
                         $ErrorActionPreference = "Stop"
 
-                        $artifactDir = Join-Path $env:WORKSPACE "build\libs"
+                        $artifactDir = Join-Path $env:WORKSPACE "build\\libs"
                         $artifacts = @(
                             Get-ChildItem -Path $artifactDir -Filter "*.jar" -File |
                                 Where-Object { $_.Name -notlike "*-plain.jar" }
