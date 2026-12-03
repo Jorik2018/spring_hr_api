@@ -118,7 +118,7 @@ pipeline {
                             throw "Expected one executable Spring Boot JAR; found $($artifacts.Count)."
                         }
 
-                        $template = Join-Path $env:WORKSPACE "src\main\resources\application.yml.example"
+                        $template = Join-Path $env:WORKSPACE "src\\main\\resources\\application.yml.example"
                         if (-not (Test-Path $template)) {
                             throw "Spring configuration template not found: $template"
                         }
