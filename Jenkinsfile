@@ -239,7 +239,7 @@ pipeline {
                         if (-not $env:PYTHON_HOME -or -not $env:SERVICE_MANAGER) {
                             throw "PYTHON_HOME or SERVICE_MANAGER is not configured."
                         }
-                        $javaExe = Join-Path $env:JAVA_HOME "bin\java.exe"
+                        $javaExe = Join-Path $env:JAVA_HOME "bin\\java.exe"
                         $pythonExe = Join-Path $env:PYTHON_HOME "python.exe"
                         if (-not (Test-Path $javaExe)) {
                             throw "Java executable not found: $javaExe"
