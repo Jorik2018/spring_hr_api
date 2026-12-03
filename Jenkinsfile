@@ -162,13 +162,20 @@ else {
 }
 
                         foreach ($key in @(
-                            "MYSQL_URL",
-                            "JWT_PUBLIC_KEY_LOCATION"
-                        )) {
-                            if ([string]::IsNullOrWhiteSpace([string]$vault[$key])) {
-                                throw "Required Vault value '$key' is missing."
-                            }
-                        }
+    "MYSQL_URL",
+    "JWT_PUBLIC_KEY_LOCATION"
+)) {
+    $property = $vault.PSObject.Properties[$key]
+
+    if (
+        $null -eq $property -or
+        [string]::IsNullOrWhiteSpace([string]$property.Value)
+    ) {
+        throw "Required Vault value '$key' is missing."
+    }
+
+    Write-Host "Vault key '$key' validated successfully."
+}
 
                         $port = [int]$env:PORT
                         $yaml = Get-Content -Path $template -Raw
