@@ -12,7 +12,7 @@ pipeline {
         SERVICE_DESCRIPTION = 'Spring Boot HR API'
 
         DEPLOY_DIR = 'D:\\microservices\\spring-hr-api'
-        PORT = '5054'
+        PORT = '5060'
 
         JAVA_HOME = 'D:\\java\\jdk-17.0.5+8'
         PATH = "${JAVA_HOME}\\bin;${env.PATH}"
@@ -198,6 +198,21 @@ pipeline {
                             sc.exe delete $service.Name | Out-Null
                             if ($LASTEXITCODE -ne 0) {
                                 throw "Could not remove service $($service.Name)."
+                            }
+
+                            $deleteDeadline = (Get-Date).AddSeconds(30)
+                            do {
+                                Start-Sleep -Seconds 1
+                                $remainingService = Get-CimInstance Win32_Service |
+                                    Where-Object {
+                                        $_.Name -eq $env:SERVICE_ID -or
+                                        $_.DisplayName -eq $env:SERVICE_NAME
+                                    } |
+                                    Select-Object -First 1
+                            } while ($remainingService -and (Get-Date) -lt $deleteDeadline)
+
+                            if ($remainingService) {
+                                throw "Windows service $($service.Name) is still being removed."
                             }
                         }
 
