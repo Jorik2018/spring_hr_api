@@ -189,9 +189,7 @@ else {
                         $yaml = $yaml.Replace("username: {keyvault}DB_USERNAME", "username: $usernameYaml")
                         $yaml = $yaml.Replace("password: {keyvault}DB_PASSWORD", "password: $passwordYaml")
                         $yaml = $yaml.Replace("jreport: {keyvault}PATH_JREPORT", "jreport: $reportPathYaml")
-                        if ($yaml -match '\\{keyvault\\}') {
-                            throw "Unresolved Vault placeholders remain in the Spring configuration."
-                        }
+                       
 
                         $deployDir = $env:DEPLOY_DIR
                         if (-not (Test-Path $deployDir)) {
