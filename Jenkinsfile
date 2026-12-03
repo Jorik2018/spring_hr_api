@@ -135,6 +135,32 @@ pipeline {
                             -TimeoutSec 15
                         $vault = $vaultResponse.data.data
 
+Write-Host "=== VAULT KEYS RECEIVED ==="
+
+if ($null -eq $vault) {
+    throw "Vault returned no data. Check VAULT_PATH and KV version."
+}
+
+$vault.PSObject.Properties.Name |
+    Sort-Object |
+    ForEach-Object {
+        Write-Host "KEY: $_"
+    }
+
+Write-Host "=== CHECK MYSQL_URL ==="
+
+$mysqlProperty = $vault.PSObject.Properties["MYSQL_URL"]
+
+if (
+    $null -ne $mysqlProperty -and
+    -not [string]::IsNullOrWhiteSpace([string]$mysqlProperty.Value)
+) {
+    Write-Host "MYSQL_URL exists and has a value."
+}
+else {
+    Write-Host "MYSQL_URL is missing or empty."
+}
+
                         foreach ($key in @(
                             "MYSQL_URL",
                             "JWT_PUBLIC_KEY_LOCATION"
