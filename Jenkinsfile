@@ -127,7 +127,7 @@ pipeline {
                         }
 
                         $headers = @{ "X-Vault-Token" = $env:VAULT_TOKEN }
-                        $vaultUrl = "$($env:VAULT_ADDR.TrimEnd('/'))$($env:VAULT_PATH)"
+                        $vaultUrl = "$env:VAULT_ADDR$env:VAULT_PATH"
                         $vaultResponse = Invoke-RestMethod `
                             -Method GET `
                             -Uri $vaultUrl `
