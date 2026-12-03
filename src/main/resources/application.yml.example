@@ -3,14 +3,18 @@ server:
 spring:
   datasource:
     url: "{keyvault}MYSQL_URL"
-    #username: {keyvault}DB_USERNAME
-    #password: {keyvault}DB_PASSWORD
+    username: {keyvault}DB_USERNAME
+    password: {keyvault}DB_PASSWORD
     erp:
       jdbc-url: "{keyvault}MYSQL_URL"
+      username: {keyvault}DB_USERNAME
+      password: {keyvault}DB_PASSWORD
       driver-class-name: com.mysql.cj.jdbc.Driver
 
     ocper:
       jdbc-url: "{keyvault}MYSQL_URL"
+      username: {keyvault}DB_USERNAME
+      password: {keyvault}DB_PASSWORD
       driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     properties:

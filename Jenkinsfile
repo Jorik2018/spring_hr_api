@@ -135,65 +135,41 @@ pipeline {
                             -TimeoutSec 15
                         $vault = $vaultResponse.data.data
 
-Write-Host "=== VAULT KEYS RECEIVED ==="
+                        Write-Host "=== VAULT KEYS RECEIVED ==="
 
-if ($null -eq $vault) {
-    throw "Vault returned no data. Check VAULT_PATH and KV version."
-}
+                        if ($null -eq $vault) {
+                            throw "Vault returned no data. Check VAULT_PATH and KV version."
+                        }
 
-$vault.PSObject.Properties.Name |
-    Sort-Object |
-    ForEach-Object {
-        Write-Host "KEY: $_"
-    }
+                        Write-Host "=== CHECK MYSQL_URL ==="
 
-Write-Host "=== CHECK MYSQL_URL ==="
-
-$mysqlProperty = $vault.PSObject.Properties["MYSQL_URL"]
-
-if (
-    $null -ne $mysqlProperty -and
-    -not [string]::IsNullOrWhiteSpace([string]$mysqlProperty.Value)
-) {
-    Write-Host "MYSQL_URL exists and has a value."
-}
-else {
-    Write-Host "MYSQL_URL is missing or empty."
-}
-
-                        foreach ($key in @(
-    "MYSQL_URL",
-    "JWT_PUBLIC_KEY_LOCATION"
-)) {
-    $property = $vault.PSObject.Properties[$key]
-
-    if (
-        $null -eq $property -or
-        [string]::IsNullOrWhiteSpace([string]$property.Value)
-    ) {
-        throw "Required Vault value '$key' is missing."
-    }
-
-    Write-Host "Vault key '$key' validated successfully."
-}
+                        $mysqlProperty = $vault.PSObject.Properties["MYSQL_URL"]
 
                         $port = [int]$env:PORT
                         $yaml = Get-Content -Path $template -Raw
                         $urlYaml = ConvertTo-Json -InputObject ([string]$vault.MYSQL_URL) -Compress
-                        $usernameYaml = ConvertTo-Json -InputObject ([string]$vault.DB_USERNAME) -Compress
-                        $passwordYaml = ConvertTo-Json -InputObject ([string]$vault.DB_PASSWORD) -Compress
                         $reportPathYaml = ConvertTo-Json -InputObject ([string]$vault.PATH_JREPORT) -Compress
 
-$yaml = $yaml.Replace(
-    'jdbc-url: "{keyvault}MYSQL_URL"',
-    "jdbc-url: $urlYaml"
-)
+                        $yaml = $yaml.Replace(
+                            'jdbc-url: "{keyvault}MYSQL_URL"',
+                            "jdbc-url: $urlYaml"
+                        )
+
+                        $mysqlResponse = Invoke-RestMethod `
+                            -Method GET `
+                            -Uri "$env:VAULT_ADDR/v1/secret/data/datasources/MYSQL_DS" `
+                            -Headers $headers
+
+                        $mysql = $mysqlResponse.data.data
+                        $urlYaml = $mysql.URL
+                        $usernameYaml = $mysql.USERNAME
+                        $passwordYaml = $mysql.PASSWORD
+
                         $yaml = $yaml.Replace("port: {keyvault}PORT", "port: $port")
                         $yaml = $yaml.Replace('url: "{keyvault}MYSQL_URL"', "url: $urlYaml")
                         $yaml = $yaml.Replace("username: {keyvault}DB_USERNAME", "username: $usernameYaml")
                         $yaml = $yaml.Replace("password: {keyvault}DB_PASSWORD", "password: $passwordYaml")
                         $yaml = $yaml.Replace("jreport: {keyvault}PATH_JREPORT", "jreport: $reportPathYaml")
-                       
 
                         $deployDir = $env:DEPLOY_DIR
                         if (-not (Test-Path $deployDir)) {
