@@ -37,8 +37,9 @@ dependencies {
 	testImplementation 'io.projectreactor:reactor-test'
 	implementation 'org.eclipse.microprofile.jwt:microprofile-jwt-auth-api:2.1'
 	//implementation files('C:/projects/java/spring/java_isobit/build/libs/isobit.jar')
-	implementation files('E:/projects/java/java_isobit/build/libs/isobit.jar')
+	implementation files('D:/java/libs/isobit.jar')
 }
+
 
 tasks.named('test') {
 	useJUnitPlatform()
