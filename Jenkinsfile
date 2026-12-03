@@ -184,6 +184,10 @@ else {
                         $passwordYaml = ConvertTo-Json -InputObject ([string]$vault.DB_PASSWORD) -Compress
                         $reportPathYaml = ConvertTo-Json -InputObject ([string]$vault.PATH_JREPORT) -Compress
 
+$yaml = $yaml.Replace(
+    'jdbc-url: "{keyvault}MYSQL_URL"',
+    "jdbc-url: $urlYaml"
+)
                         $yaml = $yaml.Replace("port: {keyvault}PORT", "port: $port")
                         $yaml = $yaml.Replace('url: "{keyvault}DB_URL"', "url: $urlYaml")
                         $yaml = $yaml.Replace("username: {keyvault}DB_USERNAME", "username: $usernameYaml")
