@@ -150,7 +150,7 @@ pipeline {
 
                         $mysqlResponse = Invoke-RestMethod `
                             -Method GET `
-                            -Uri "$env:VAULT_ADDR/v1/secret/data/datasources/MYSQL_DS" `
+                            -Uri "$env:VAULT_ADDR/v1/secret/data/MYSQL_DS" `
                             -Headers $headers
 
                         $mysql = $mysqlResponse.data.data
