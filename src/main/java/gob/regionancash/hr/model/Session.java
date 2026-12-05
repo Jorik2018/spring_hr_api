@@ -19,7 +19,7 @@ public class Session implements Serializable {
 
     private int peopleId;
 
-    @Column(name = "logout_time", insertable = false, updatable = false)
+    @Column(name = "people_id", insertable = false, updatable = false)
     private long peopleIdLong;
 
     @Temporal(TemporalType.DATE)

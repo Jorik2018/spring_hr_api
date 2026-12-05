@@ -1229,23 +1229,21 @@ public class AttendanceFacadeImpl implements AttendanceFacade {
                     assistSummary.setWorkedDays(30 - falta - blank);
                     assistSummary.setHours(8 * falta);
                     long seconds = XUtil.intValue(assistSummary.getAccumulatedSeconds());
-                    if (option != 2 || true) {
-                        dataList.add(assistSummary);
-                        if (seconds > 0) {
-                            long minutes = seconds / 60;
-                            long hours = minutes / 60;
-                            minutes = minutes % 60;
-                            assistSummary.setTolerance(String.format("%d:%02d", hours, minutes));
-                        }
-                        seconds = seconds - 60 * 60 * 2;
-                        if (seconds < 0) {
-                            seconds = 0;
-                        }
-                        seconds = (seconds / 60) + assistSummary.getF() * 8 * 60 + assistSummary.getParticularTime() / 60;
-                        long hours = seconds / 60;
-                        long minutes = seconds % 60;
-                        assistSummary.setTd(String.format("%d:%02d", hours, minutes));
+                    dataList.add(assistSummary);
+                    if (seconds > 0) {
+                        long minutes = seconds / 60;
+                        long hours = minutes / 60;
+                        minutes = minutes % 60;
+                        assistSummary.setTolerance(String.format("%d:%02d", hours, minutes));
                     }
+                    seconds = seconds - 60 * 60 * 2;
+                    if (seconds < 0) {
+                        seconds = 0;
+                    }
+                    seconds = (seconds / 60) + assistSummary.getF() * 8 * 60 + assistSummary.getParticularTime() / 60;
+                    long hours = seconds / 60;
+                    long minutes = seconds % 60;
+                    assistSummary.setTd(String.format("%d:%02d", hours, minutes));
                 }
             }
         }

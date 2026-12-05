@@ -99,17 +99,16 @@ public class AttendanceFacadeREST {
     public Object findRange(@PathVariable("from") Integer from, @PathVariable("to") Integer to,
             @RequestParam(required = false) String name, 
             @RequestParam(required = false)  String code) {
-        Map m = new HashMap();
+        Map params = new HashMap();
         if (name != null) {
-            m.put("people", name);
+            params.put("people", name);
         }
         if (code != null) {
-            m.put("code", code);
+            params.put("code", code);
         }
-        System.out.println("m=" + m);
-        List ll = assistFacade.load(from, to, null, m);
-        m.put("data", ll);
-        return m;
+        List data = assistFacade.load(from, to, null, params);
+        params.put("data", data);
+        return params;
     }
 
 
