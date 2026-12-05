@@ -169,4 +169,7 @@ public class License implements Serializable {
     @Transient
     private String description;
 
+    @Transient
+    private List<Object[]> periods;
+
 }

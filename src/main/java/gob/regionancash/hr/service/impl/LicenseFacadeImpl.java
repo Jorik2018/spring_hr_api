@@ -240,9 +240,9 @@ public class LicenseFacadeImpl implements LicenseFacade {
     }
 
     @Override
-    public void prepareCreate(License l) {
-        People worker = l.getWorker();
-        Map ext = (Map) l.getExt();
+    public void prepareCreate(License license) {
+        People worker = license.getWorker();
+        Map ext = (Map) license.getExt();
         int yearValue = XDate.getYear(new Date());
         String currentYear = Integer.toString(yearValue);
         String currentPeriodCode = Integer.toString(yearValue % 1000);
@@ -270,7 +270,11 @@ public class LicenseFacadeImpl implements LicenseFacade {
             int usedDays = XUtil.intValue(licenseUsage[1]);
             licensePeriod[2] = Math.max(0, availableDays - usedDays);
         }
-        ext.put("periodList", licensePeriods);
+        String selectedPeriodCode = license.getCodMovi();
+        licensePeriods.removeIf(licensePeriod
+                -> XUtil.intValue(licensePeriod[2]) == 0
+                && (selectedPeriodCode == null || !selectedPeriodCode.equals(licensePeriod[0])));
+        license.setPeriods(licensePeriods);
     }
 
     @Override
