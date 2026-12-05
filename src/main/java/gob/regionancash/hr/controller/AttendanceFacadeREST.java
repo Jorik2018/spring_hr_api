@@ -41,8 +41,6 @@ import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 @RestController
 @RequestMapping("/attendance")
 public class AttendanceFacadeREST {
@@ -107,6 +105,7 @@ public class AttendanceFacadeREST {
         if (code != null) {
             m.put("code", code);
         }
+        System.out.println("m=" + m);
         List ll = assistFacade.load(from, to, null, m);
         m.put("data", ll);
         return m;
