@@ -1,0 +1,155 @@
+{
+    "url-mapping":{
+        "":{
+            "title":"RH",
+            "access-arguments":"ACCESS_RH"
+        },
+        "employee":{
+            "title":"#{Bundle.Employee}s",
+            "file":"employee/List",
+            "access-arguments":"ACCESS_RH"
+        },
+        "assist":{
+            "title":"Control Asistencia",
+            "file":"assist/List",
+            "access-arguments":"ADMIN_RH_ATTENDANCE"
+        },
+        "assist/device":{
+            "title":"Dispositivos",
+            "file":"assist/Device",
+            "access-arguments":"ADMIN_RH_ATTENDANCE"
+        },
+        "assist/user":{
+            "title":"Usuarios",
+            "file":"assist/User",
+            "access-arguments":"ADMIN_RH_ATTENDANCE"
+        },
+        "employee/create":{
+            "title":"#{bundle.Create} #{Bundle.Employee}",
+            "file":"employee/Create",
+            "access-arguments":"ADMIN_RH",
+            "type":1002
+        },
+        "employee/:id":{
+            "title":"#{bundle.View} #{Bundle.Employee}",
+            "file":"employee/View",
+            "access-arguments":"ADMIN_RH"
+        },
+        "employee/:id/edit":{
+            "title":"#{bundle.Edit} #{Bundle.Employee}",
+            "file":"employee/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "login":{
+            "title":"Accesos Trabajo Remoto",
+            "file":"login/List",
+            "access-arguments":"ACCESS_RH"
+        },
+        "contract":{
+            "title":"#{Bundle.Contract}s",
+            "file":"contract/List",
+            "access-arguments":"ACCESS_RH"
+        },
+        "contract/create":{
+            "title":"#{Bundle.Create} #{Bundle.Contract}",
+            "file":"contract/Create",
+            "access-arguments":"ADMIN_RH",
+            "type":1002
+        },
+        "contract/search":{
+            "title":"#{Bundle.Search} #{Bundle.Employee}",
+            "file":"contract/Search",
+            "type":2
+        },
+        "contract/create/employee/:employee":{
+            "title":"#{Bundle.Create} #{Bundle.Contract}",
+            "file":"contract/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "contract/:id/edit":{
+            "title":"#{Bundle.Edit} #{Bundle.Contract}",
+            "file":"contract/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "study/create":{
+            "title":"#{Bundle.Create} #{Bundle.Study}",
+            "file":"study/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "study/create/employee/:employee":{
+            "title":"#{Bundle.Create} #{Bundle.Study}",
+            "file":"study/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "study/:id/edit":{
+            "title":"#{Bundle.Edit} #{Bundle.Study}",
+            "file":"study/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "demerit":{
+            "title":"#{Bundle.Demerit}s",
+            "file":"demerit/List"
+        },
+        "demerit/create":{
+            "title":"#{Bundle.Create} #{Bundle.Demerit}",
+            "file":"demerit/Create",
+            "access-arguments":"ADMIN_RH_DEMERIT",
+            "type":1002
+        },
+        "demerit/:id/edit":{
+            "title":"#{Bundle.Edit} #{Bundle.Demerit}",
+            "file":"demerit/Create",
+            "access-arguments":"ADMIN_RH_DEMERIT"
+        },
+        "merit":{
+            "title":"#{Bundle.Merit}s",
+            "file":"merit/List"
+        },
+        "merit/create":{
+            "title":"#{Bundle.Create} #{Bundle.Merit}",
+            "file":"merit/Create",
+            "access-arguments":"ADMIN_RH_MERIT"
+        },
+        "merit/:id/edit":{
+            "title":"#{Bundle.Edit} #{Bundle.Merit}",
+            "file":"merit/Create",
+            "access-arguments":"ADMIN_RH_MERIT"
+        },
+        "position":{
+            "title":"#{Bundle.Position}s",
+            "file":"position/List",
+            "access-arguments":"ACCESS_RH"
+        },
+        "position/create":{
+            "title":"#{Bundle.Create} #{Bundle.Position}",
+            "file":"position/Create",
+            "access-arguments":"ADMIN_RH",
+            "type":1002
+        },
+        "position/%id/edit":{
+            "title":"#{Bundle.Edit} #{Bundle.Position}",
+            "file":"position/Create",
+            "access-arguments":"ADMIN_RH"
+        },
+        "position":{
+            "title":"#{Bundle.Position}s",
+            "file":"position/List",
+            "access-arguments":"ACCESS_RH"
+        },
+        "license":{
+            "title":"#{Bundle.License}s",
+            "file":"license/List"
+        },
+        "license/create":{
+            "title":"#{Bundle.Create} #{Bundle.License}",
+            "file":"license/Create",
+            "access-arguments":"ADMIN_RH_LICENSE",
+            "type":1002
+        },
+        "license/:id/edit":{
+            "title":"#{Bundle.Edit} #{Bundle.License}",
+            "file":"license/Create",
+            "access-arguments":"ADMIN_RH_LICENSE"
+        }
+    }
+}

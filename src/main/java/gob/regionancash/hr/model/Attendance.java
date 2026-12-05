@@ -32,21 +32,28 @@ public class Attendance implements Serializable {
 
     @Column(name = "contract_id")
     private Integer contractId;
+
     @Column(name = "date")
     @Temporal(TemporalType.DATE)
     private Date date;
+    
     @Column(name = "time")
     @Temporal(TemporalType.TIME)
     private Date time;
+    
     @Column(name = "create_date")
     @Temporal(TemporalType.TIMESTAMP)
     private Date createDate;
+    
     @Column(name = "in_out_mode")
     private Integer inOutMode;
+    
     @Column(name = "machine_number")
     private Integer machineNumber;
+    
     @Column(name = "verify_mode")
     private Integer verifyMode;
+
     @Basic(optional = false)
     @NotNull
     @Column(name = "canceled")

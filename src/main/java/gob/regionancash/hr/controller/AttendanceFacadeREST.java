@@ -97,11 +97,6 @@ public class AttendanceFacadeREST {
         return assistFacade.findById(id).get();
     }
 
-    @GetMapping
-    public List<Attendance> findAll() {
-        return assistFacade.findAll();
-    }
-
     @GetMapping("{from}/{to}")
     public Object findRange(@PathVariable("from") Integer from, @PathVariable("to") Integer to,
             @RequestParam("people") String name, @RequestParam("code") String code) {
@@ -116,6 +111,7 @@ public class AttendanceFacadeREST {
         m.put("data", ll);
         return m;
     }
+
 
     @GetMapping("count")
     public String countREST() {
