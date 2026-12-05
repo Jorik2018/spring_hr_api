@@ -241,38 +241,36 @@ public class LicenseFacadeImpl implements LicenseFacade {
 
     @Override
     public void prepareCreate(License l) {
-        People p = l.getWorker();
-        Map m = (Map) l.getExt();
-        String Y = "" + XDate.getYear(new Date());
-        String c = "" + XDate.getYear(new Date()) % 1000;
+        People worker = l.getWorker();
+        Map ext = (Map) l.getExt();
+        int yearValue = XDate.getYear(new Date());
+        String currentYear = Integer.toString(yearValue);
+        String currentPeriodCode = Integer.toString(yearValue % 1000);
 
-        boolean ok = false;
-        List<Object[]> r = em.createQuery("SELECT DISTINCT o.codMovi,o.detalle,30 FROM License o ORDER BY detalle").getResultList();
-        Map m2 = new HashMap();
-        for (Object[] mr : r) {
-            if (mr[1] != null && mr[1].toString().contains(Y)) {
-                ok = true;
+        List<Object[]> licensePeriods = em.createQuery("SELECT DISTINCT o.codMovi,o.detalle,30 FROM License o ORDER BY detalle").getResultList();
+        Map<String, Object[]> periodsByCode = new HashMap<>();
+        boolean hasCurrentYearPeriod = false;
+        for (Object[] licensePeriod : licensePeriods) {
+            if (licensePeriod[1] != null && licensePeriod[1].toString().contains(currentYear)) {
+                hasCurrentYearPeriod = true;
             }
-            m2.put(mr[0], mr);
+            periodsByCode.put((String) licensePeriod[0], licensePeriod);
         }
-        System.out.println("ok=" + ok);
-        if (!ok) {
-            r.add(new Object[]{c, "PERIODO " + Y, 30});
+        if (!hasCurrentYearPeriod) {
+            Object[] currentPeriod = {currentPeriodCode, "PERIODO " + currentYear, 30};
+            licensePeriods.add(currentPeriod);
+            periodsByCode.put(currentPeriodCode, currentPeriod);
         }
-        
-        System.out.println("worker=" + p);
-        /*for (Object[] r2 : (List<Object[]>) em.createQuery("SELECT o.codMovi,(o.fecFin-o.fecIni)+1 FROM License o WHERE o.worker=:worker")
-                .setParameter("worker", p)
+
+        for (Object[] licenseUsage : (List<Object[]>) em.createQuery("SELECT o.codMovi,DATEDIFF(o.fecFin,o.fecIni)+1 FROM License o WHERE o.worker=:worker")
+                .setParameter("worker", worker)
                 .getResultList()) {
-            Object rr[] = (Object[]) m2.get(r2[0]);
-
-            int n = XUtil.intValue(rr[2]) - XUtil.intValue(r2[1]);
-            if (n < 0) {
-                n = 0;
-            }
-            rr[2] = n;
-        }*/
-        m.put("periodList", r);
+            Object[] licensePeriod = periodsByCode.get(licenseUsage[0]);
+            int availableDays = XUtil.intValue(licensePeriod[2]);
+            int usedDays = XUtil.intValue(licenseUsage[1]);
+            licensePeriod[2] = Math.max(0, availableDays - usedDays);
+        }
+        ext.put("periodList", licensePeriods);
     }
 
     @Override
