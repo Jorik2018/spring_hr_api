@@ -257,7 +257,7 @@ public class LicenseFacadeImpl implements LicenseFacade {
             periodsByCode.put((String) licensePeriod[0], licensePeriod);
         }
         if (!hasCurrentYearPeriod) {
-            Object[] currentPeriod = {currentPeriodCode, "PERIODO " + currentYear, 30};
+            Object[] currentPeriod = {currentPeriodCode, "VACACIONES " + currentYear, 30};
             licensePeriods.add(currentPeriod);
             periodsByCode.put(currentPeriodCode, currentPeriod);
         }
