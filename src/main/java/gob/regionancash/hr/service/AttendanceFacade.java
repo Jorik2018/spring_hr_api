@@ -1,6 +1,6 @@
 package gob.regionancash.hr.service;
 
-import gob.regionancash.hr.model.Attendance;
+import gob.regionancash.hr.dto.AssistPeople;
 import gob.regionancash.hr.model.DevicePeople;
 import gob.regionancash.zk.LogData;
 import java.io.File;
@@ -10,7 +10,7 @@ import java.util.Map;
 
 public interface AttendanceFacade{
 
-    public List<Attendance> load(int first, int pageSize, String sortField, Map<String, Object> filters);
+    public List<AssistPeople> load(int first, int pageSize, String sortField, Map<String, Object> filters);
 
     Object importFile(File position);
     

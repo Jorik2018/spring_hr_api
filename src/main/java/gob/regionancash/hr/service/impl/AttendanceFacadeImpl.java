@@ -83,7 +83,7 @@ public class AttendanceFacadeImpl implements AttendanceFacade {
     }
 
     @Override
-    public List load(int first, int pageSize, String sortField, Map<String, Object> filters) {
+    public List<AssistPeople> load(int first, int pageSize, String sortField, Map<String, Object> filters) {
         Object filter = XUtil.isEmpty(filters.get("filter"), null);
         Object date = XUtil.isEmpty(filters.get("date"), null);
         Object people = XUtil.isEmpty(filters.get("people"), null);
@@ -120,7 +120,7 @@ public class AttendanceFacadeImpl implements AttendanceFacade {
         if (pageSize > 0) {
             filters.put("size", ql.get(1).getSingleResult());
         }
-        List attendanceItemList = new ArrayList();
+        List<AssistPeople> attendanceItemList = new ArrayList<>();
         int key = 0;
         Calendar c = Calendar.getInstance();
         List peopleList = new ArrayList();
@@ -194,7 +194,7 @@ public class AttendanceFacadeImpl implements AttendanceFacade {
             }
             long seconds;
 
-            for (AssistPeople assistPeople : (List<AssistPeople>) attendanceItemList) {
+            for (AssistPeople assistPeople : attendanceItemList) {
                 System.out.println(formatDate.format(assistPeople.getDate())+" = "+formatDate.format(today));
                 if (isSameDay(assistPeople.getDate(), today)) {
 
@@ -302,7 +302,7 @@ public class AttendanceFacadeImpl implements AttendanceFacade {
                     .getResultList();
             for (License license : licenseList) {
                 boolean is = false;
-                for (AssistPeople assistPeople : (List<AssistPeople>) attendanceItemList) {
+                for (AssistPeople assistPeople : attendanceItemList) {
                     if (license.getPeopleId() == assistPeople.getIdDir()) {
 
                         if (compare(license.getFecIni(), assistPeople.getDate()) <= 0
@@ -327,7 +327,7 @@ public class AttendanceFacadeImpl implements AttendanceFacade {
                 }
             }
             for (Holiday license : em.createQuery("SELECT o FROM Holiday o", Holiday.class).getResultList()) {
-                for (AssistPeople assistPeople : (List<AssistPeople>) attendanceItemList) {
+                for (AssistPeople assistPeople : attendanceItemList) {
                     /*if (!license.getFecIni().before(assistPeople.getDate()) && !license.getFecFin().after(assistPeople.getDate())) {
 
                         assistPeople.setJustification(license.getType() + " " + license.getDetalle());

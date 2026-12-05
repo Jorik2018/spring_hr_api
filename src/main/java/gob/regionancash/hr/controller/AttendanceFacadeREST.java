@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import gob.regionancash.hr.dto.AssistPeople;
 import gob.regionancash.hr.dto.AssistSummary;
 import gob.regionancash.hr.dto.DaySummary;
 import gob.regionancash.hr.model.Attendance;
@@ -106,7 +107,7 @@ public class AttendanceFacadeREST {
         if (code != null) {
             params.put("code", code);
         }
-        List data = assistFacade.load(from, to, null, params);
+        List<AssistPeople> data = assistFacade.load(from, to, null, params);
         params.put("data", data);
         return params;
     }
