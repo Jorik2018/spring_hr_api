@@ -247,7 +247,7 @@ public class LicenseFacadeImpl implements LicenseFacade {
         String currentYear = Integer.toString(yearValue);
         String currentPeriodCode = Integer.toString(yearValue % 1000);
 
-        List<Object[]> licensePeriods = em.createQuery("SELECT DISTINCT o.codMovi,o.detalle,30 FROM License o ORDER BY detalle").getResultList();
+        List<Object[]> licensePeriods = em.createQuery("SELECT DISTINCT o.codMovi,o.detalle,30 FROM License o WHERE o.type='V' ORDER BY detalle").getResultList();
         Map<String, Object[]> periodsByCode = new HashMap<>();
         boolean hasCurrentYearPeriod = false;
         for (Object[] licensePeriod : licensePeriods) {
@@ -262,7 +262,7 @@ public class LicenseFacadeImpl implements LicenseFacade {
             periodsByCode.put(currentPeriodCode, currentPeriod);
         }
 
-        for (Object[] licenseUsage : (List<Object[]>) em.createQuery("SELECT o.codMovi,DATEDIFF(o.fecFin,o.fecIni)+1 FROM License o WHERE o.worker=:worker")
+        for (Object[] licenseUsage : (List<Object[]>) em.createQuery("SELECT o.codMovi,DATEDIFF(o.fecFin,o.fecIni)+1 FROM License o WHERE o.type='V' AND o.worker=:worker")
                 .setParameter("worker", worker)
                 .getResultList()) {
             Object[] licensePeriod = periodsByCode.get(licenseUsage[0]);

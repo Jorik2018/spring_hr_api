@@ -10,7 +10,6 @@ pipeline {
         SERVICE_ID = 'spring_hr_api'
         SERVICE_NAME = 'Spring HR API'
         SERVICE_DESCRIPTION = 'Spring Boot HR API'
-
         DEPLOY_DIR = 'D:\\microservices\\spring-hr-api'
         PORT = '5060'
 
