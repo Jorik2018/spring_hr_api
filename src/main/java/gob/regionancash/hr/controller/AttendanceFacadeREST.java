@@ -97,7 +97,8 @@ public class AttendanceFacadeREST {
 
     @GetMapping("{from}/{to}")
     public Object findRange(@PathVariable("from") Integer from, @PathVariable("to") Integer to,
-            @RequestParam("people") String name, @RequestParam("code") String code) {
+            @RequestParam(required = false) String name, 
+            @RequestParam(required = false)  String code) {
         Map m = new HashMap();
         if (name != null) {
             m.put("people", name);
