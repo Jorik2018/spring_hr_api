@@ -259,7 +259,9 @@ public class LicenseFacadeImpl implements LicenseFacade {
         if (!ok) {
             r.add(new Object[]{c, "PERIODO " + Y, 30});
         }
-        for (Object[] r2 : (List<Object[]>) em.createQuery("SELECT o.codMovi,(o.fecFin-o.fecIni)+1 FROM License o WHERE o.worker=:worker")
+        
+        System.out.println("worker=" + worker);
+        /*for (Object[] r2 : (List<Object[]>) em.createQuery("SELECT o.codMovi,(o.fecFin-o.fecIni)+1 FROM License o WHERE o.worker=:worker")
                 .setParameter("worker", p)
                 .getResultList()) {
             Object rr[] = (Object[]) m2.get(r2[0]);
@@ -269,7 +271,7 @@ public class LicenseFacadeImpl implements LicenseFacade {
                 n = 0;
             }
             rr[2] = n;
-        }
+        }*/
         m.put("periodList", r);
     }
 
