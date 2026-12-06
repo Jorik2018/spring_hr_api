@@ -54,6 +54,9 @@ stage('Verificar servicio puerto 7360') {
                 Write-Host "ERROR: No se pudo conectar al puerto $port."
                 exit 1
             }
+            Get-CimInstance Win32_Process -Filter "ProcessId = 16484" |
+    Select-Object ProcessId, CommandLine |
+    Format-List
         '''
     }
 }
