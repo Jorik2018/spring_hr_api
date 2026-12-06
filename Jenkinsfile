@@ -25,6 +25,38 @@ pipeline {
             }
         }
 
+stage('Verificar servicio puerto 7360') {
+    steps {
+        powershell '''
+            $port = 7360
+
+            Write-Host "Verificando puerto $port..."
+
+            $connection = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
+
+            if ($connection) {
+                $processId = $connection[0].OwningProcess
+                $process = Get-Process -Id $processId -ErrorAction SilentlyContinue
+
+                Write-Host "Puerto $port activo."
+                Write-Host "PID: $processId"
+                Write-Host "Proceso: $($process.ProcessName)"
+            } else {
+                Write-Host "ERROR: No hay servicio escuchando en el puerto $port."
+                exit 1
+            }
+
+            $result = Test-NetConnection -ComputerName localhost -Port $port -WarningAction SilentlyContinue
+
+            if ($result.TcpTestSucceeded) {
+                Write-Host "Conexion TCP exitosa en localhost:$port"
+            } else {
+                Write-Host "ERROR: No se pudo conectar al puerto $port."
+                exit 1
+            }
+        '''
+    }
+}
         stage('Environment') {
             steps {
                 bat '''
